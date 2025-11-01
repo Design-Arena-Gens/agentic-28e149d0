@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Werkzeugkasten ? Was kann ich damit machen?</title>
+    <meta name="description" content="Schnellnotizen, Aufgaben, Text-Tools, Einheiten-Umrechner, Weltuhr, Datei-Vorschau und Datensicherung ? alles in deinem Browser.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><text y='0.9em' font-size='200'>??</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 selection:bg-indigo-200">
+    <header class="sticky top-0 z-10 bg-white/80 backdrop-blur border-b border-slate-200">
+      <div class="mx-auto max-w-6xl px-4 py-4 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">??</span>
+          <h1 class="text-xl font-semibold">Werkzeugkasten</h1>
+        </div>
+        <nav class="text-sm">
+          <ul class="flex flex-wrap gap-3 text-slate-600">
+            <li><a class="hover:text-slate-900" href="#notizen">Notizen</a></li>
+            <li><a class="hover:text-slate-900" href="#aufgaben">Aufgaben</a></li>
+            <li><a class="hover:text-slate-900" href="#texttools">Text-Tools</a></li>
+            <li><a class="hover:text-slate-900" href="#konverter">Konverter</a></li>
+            <li><a class="hover:text-slate-900" href="#uhr">Weltuhr</a></li>
+            <li><a class="hover:text-slate-900" href="#dateien">Dateien</a></li>
+            <li><a class="hover:text-slate-900" href="#backup">Backup</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-8 flex flex-col gap-8">
+      <section class="rounded-xl bg-gradient-to-br from-indigo-50 to-sky-50 border border-slate-200 p-6">
+        <h2 class="text-2xl font-semibold">Was kann ich damit machen?</h2>
+        <p class="mt-3 text-slate-700 max-w-3xl">
+          Sammle <strong>Schnellnotizen</strong>, verwalte <strong>Aufgaben</strong>, analysiere und k?rze <strong>Texte</strong>,
+          wandle <strong>Einheiten</strong> um, behalte die <strong>Weltzeit</strong> im Blick, sieh dir <strong>Dateien</strong> an und sichere
+          alles per <strong>Export/Import</strong>. L?uft komplett im Browser ? keine Anmeldung, keine Cloud.
+        </p>
+      </section>
+
+      <section id="notizen" class="rounded-xl bg-white border border-slate-200 p-6 shadow-sm">
+        <div class="flex items-baseline justify-between gap-4">
+          <h3 class="text-xl font-semibold">Schnellnotizen</h3>
+          <div class="text-sm text-slate-500">Automatisch gespeichert</div>
+        </div>
+        <textarea id="notes" class="mt-4 w-full h-48 resize-y rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500" placeholder="Schreibe hier..."></textarea>
+        <div class="mt-2 text-xs text-slate-500" id="notes-meta">0 Zeichen</div>
+      </section>
+
+      <section id="aufgaben" class="rounded-xl bg-white border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-xl font-semibold">Aufgabenliste</h3>
+        <div class="mt-4 flex gap-2">
+          <input id="todo-input" class="flex-1 rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500" placeholder="Neue Aufgabe..." />
+          <button id="todo-add" class="px-4 py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 active:bg-indigo-800">Hinzuf?gen</button>
+        </div>
+        <ul id="todo-list" class="mt-4 divide-y divide-slate-200"></ul>
+        <div class="mt-3 text-xs text-slate-500" id="todo-meta">0 offen</div>
+      </section>
+
+      <section id="texttools" class="rounded-xl bg-white border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-xl font-semibold">Text?Tools</h3>
+        <textarea id="text-input" class="mt-4 w-full h-40 resize-y rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500" placeholder="Text einf?gen..."></textarea>
+        <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-sm">
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-500">Zeichen:</span> <span id="stat-chars" class="font-medium">0</span></div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-500">W?rter:</span> <span id="stat-words" class="font-medium">0</span></div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-500">S?tze:</span> <span id="stat-sents" class="font-medium">0</span></div>
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-500">Lesezeit:</span> <span id="stat-read" class="font-medium">0s</span></div>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button id="btn-summarize" class="px-4 py-2 rounded-lg bg-slate-800 text-white hover:bg-slate-900">Kurzfassung (heuristisch)</button>
+          <button id="btn-copy" class="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300">In Zwischenablage</button>
+          <button id="btn-clear-text" class="px-4 py-2 rounded-lg text-red-700 bg-red-50 border border-red-200 hover:bg-red-100">Leeren</button>
+        </div>
+        <pre id="summary" class="mt-4 whitespace-pre-wrap text-sm p-3 rounded-lg bg-slate-50 border border-slate-200"></pre>
+      </section>
+
+      <section id="konverter" class="rounded-xl bg-white border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-xl font-semibold">Einheiten?Konverter</h3>
+        <div class="mt-4 grid gap-4 md:grid-cols-3">
+          <div class="p-4 rounded-lg border border-slate-200">
+            <div class="font-medium">Temperatur</div>
+            <div class="mt-2 flex items-center gap-2">
+              <input id="celsius" type="number" class="w-full rounded-lg border-slate-300" placeholder="?C" />
+              <span class="text-slate-400">?</span>
+              <input id="fahrenheit" type="number" class="w-full rounded-lg border-slate-300" placeholder="?F" />
+            </div>
+          </div>
+          <div class="p-4 rounded-lg border border-slate-200">
+            <div class="font-medium">L?nge</div>
+            <div class="mt-2 flex items-center gap-2">
+              <input id="meter" type="number" class="w-full rounded-lg border-slate-300" placeholder="m" />
+              <span class="text-slate-400">?</span>
+              <input id="feet" type="number" class="w-full rounded-lg border-slate-300" placeholder="ft" />
+            </div>
+          </div>
+          <div class="p-4 rounded-lg border border-slate-200">
+            <div class="font-medium">Gewicht</div>
+            <div class="mt-2 flex items-center gap-2">
+              <input id="kg" type="number" class="w-full rounded-lg border-slate-300" placeholder="kg" />
+              <span class="text-slate-400">?</span>
+              <input id="lb" type="number" class="w-full rounded-lg border-slate-300" placeholder="lb" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="uhr" class="rounded-xl bg-white border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-xl font-semibold">Weltuhr</h3>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50"><div class="text-slate-500">Berlin</div><div id="time-berlin" class="text-2xl font-mono"></div></div>
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50"><div class="text-slate-500">New York</div><div id="time-nyc" class="text-2xl font-mono"></div></div>
+          <div class="p-4 rounded-lg border border-slate-200 bg-slate-50"><div class="text-slate-500">Tokyo</div><div id="time-tokyo" class="text-2xl font-mono"></div></div>
+        </div>
+      </section>
+
+      <section id="dateien" class="rounded-xl bg-white border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-xl font-semibold">Datei?Vorschau</h3>
+        <input id="file-input" type="file" class="mt-3" />
+        <div id="file-preview" class="mt-4 p-4 rounded-lg border border-dashed border-slate-300 text-sm text-slate-600">W?hle eine Datei (Bild oder Text).</div>
+      </section>
+
+      <section id="backup" class="rounded-xl bg-white border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-xl font-semibold">Backup & Wiederherstellung</h3>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <button id="btn-export" class="px-4 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">Daten exportieren</button>
+          <label class="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 cursor-pointer">
+            JSON importieren
+            <input id="import-file" type="file" accept="application/json" class="hidden" />
+          </label>
+          <button id="btn-reset" class="px-4 py-2 rounded-lg text-red-700 bg-red-50 border border-red-200 hover:bg-red-100">Zur?cksetzen</button>
+        </div>
+        <textarea id="import-textarea" class="mt-3 w-full h-28 rounded-lg border-slate-300" placeholder="Optional: JSON hier einf?gen und mit Strg+Enter importieren"></textarea>
+      </section>
+    </main>
+
+    <footer class="mx-auto max-w-6xl px-4 py-8 text-sm text-slate-500">
+      Lokal im Browser gespeichert. Kein Tracking. ?? Tipp: Diese Seite als App installieren (PWA ?ber Browser-Men?).
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
